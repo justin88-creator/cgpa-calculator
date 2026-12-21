@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CGPA Calculator</title>
+
+    <meta name="description" content="A simple student CGPA calculator. Calculate semester GPA and cumulative CGPA, manage courses and track academic performance.">
+
+    <meta name="theme-color" content="#146f4f">
+
+    <!-- PWA SETTINGS -->
+    <link rel="manifest" href="./manifest.json">
+
+    <!-- APP ICON -->
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="CGPA Calculator">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <h1>CGPA Calculator</h1>
+
+                <p>
+                    Keep track of your academic performance.
+                </p>
+            </div>
+
+            <button id="themeBtn" type="button">
+                Dark Mode
+            </button>
+
+        </header>
+
+
+        <!-- CGPA SUMMARY -->
+        <section class="summary">
+
+            <div class="cgpa-circle">
+
+                <span id="cgpa">0.00</span>
+
+                <small>CGPA</small>
+
+            </div>
+
+
+            <div class="summary-info">
+
+                <h2 id="class">
+                    No grades yet
+                </h2>
+
+                <p id="totalUnits">
+                    Total Units: 0
+                </p>
+
+                <p id="totalSemesters">
+                    Semesters: 0
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEMESTER SECTION -->
+        <section id="semesters">
+
+            <!-- JavaScript will display semesters here -->
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+
+            <button
+                class="primary"
+                id="addSemester"
+                type="button">
+
+                + Add Semester
+
+            </button>
+
+
+            <button
+                id="settingsBtn"
+                type="button">
+
+                Grade Settings
+
+            </button>
+
+
+            <button
+                class="danger"
+                id="clearAll"
+                type="button">
+
+                Clear All
+
+            </button>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>
+                Your grades are saved automatically on this device.
+            </p>
+
+            <p>
+                CGPA = Total Grade Points ÷ Total Credit Units
+            </p>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- GRADE SETTINGS MODAL -->
+    <div class="modal" id="settingsModal">
+
+        <div class="modal-content">
+
+            <h2>Grade Settings</h2>
+
+            <p>
+                Choose your grading system and grade points.
+            </p>
+
+
+            <!-- GRADING SCALE -->
+            <label for="scale">
+                Grading Scale
+            </label>
+
+            <input
+                type="number"
+                id="scale"
+                value="5"
+                min="1"
+                step="0.1"
+            >
+
+
+            <!-- PRESET BUTTONS -->
+            <div class="preset-buttons">
+
+                <button
+                    id="scale5"
+                    type="button">
+
+                    5.0 Scale
+
+                </button>
+
+
+                <button
+                    id="scale4"
+                    type="button">
+
+                    4.0 Scale
+
+                </button>
+
+            </div>
+
+
+            <!-- GRADE TABLE HEADING -->
+            <div class="grade-heading">
+
+                <span>Grade</span>
+
+                <span>Points</span>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- GRADE LIST -->
+            <div id="gradeList">
+
+                <!-- JavaScript will display grades here -->
+
+            </div>
+
+
+            <!-- ADD GRADE -->
+            <button
+                id="addGrade"
+                type="button">
+
+                + Add Grade
+
+            </button>
+
+
+            <!-- SAVE SETTINGS -->
+            <button
+                class="primary"
+                id="saveSettings"
+                type="button">
+
+                Save Settings
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="./script.js"></script>
+
+
+
+    <!-- SERVICE WORKER REGISTRATION -->
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", function () {
+
+                navigator.serviceWorker.register("./service-worker.js")
+
+                    .then(function (registration) {
+
+                        console.log(
+                            "Offline support is ready!",
+                            registration.scope
+                        );
+
+                    })
+
+                    .catch(function (error) {
+
+                        console.log(
+                            "Service worker registration failed:",
+                            error
+                        );
+
+                    });
+
+            });
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

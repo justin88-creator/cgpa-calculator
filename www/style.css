@@ -1,0 +1,314 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f5;
+    color: #252b29;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 9px 14px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #f0f0f0;
+}
+
+.primary {
+    background: #26765c;
+    color: white;
+    border-color: #26765c;
+}
+
+.primary:hover {
+    background: #1d6049;
+}
+
+.danger {
+    color: #c0392b;
+}
+
+/* CGPA SUMMARY */
+
+.summary {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.cgpa-circle {
+    width: 105px;
+    height: 105px;
+    border: 7px solid #26765c;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.cgpa-circle span {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.cgpa-circle small {
+    color: #777;
+}
+
+.summary-info h2 {
+    color: #26765c;
+    margin-bottom: 7px;
+}
+
+.summary-info p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* SEMESTERS */
+
+.semester {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.semester-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.semester-name {
+    flex: 1;
+    font-weight: bold;
+}
+
+.semester-gpa {
+    color: #26765c;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.course-row {
+    display: grid;
+    grid-template-columns: 1fr 75px 90px 35px;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.course-heading {
+    color: #777;
+    font-size: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    color: #333;
+    font-size: 14px;
+    min-width: 0;
+}
+
+.semester-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* ACTIONS */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* SETTINGS MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-bottom: 5px;
+}
+
+.modal-content p {
+    color: #777;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.preset-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.grade-heading,
+.grade-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 35px;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.grade-heading {
+    font-size: 13px;
+    color: #777;
+}
+
+.modal-content > button {
+    margin-top: 10px;
+}
+
+/* DARK MODE */
+
+body.dark {
+    background: #171d1b;
+    color: #eee;
+}
+
+body.dark .summary,
+body.dark .semester,
+body.dark .modal-content {
+    background: #222b27;
+    border-color: #39443e;
+}
+
+body.dark input,
+body.dark select,
+body.dark button {
+    background: #303a34;
+    color: white;
+    border-color: #48534c;
+}
+
+body.dark .primary {
+    background: #26765c;
+}
+
+@media (max-width: 550px) {
+
+    .container {
+        padding: 14px;
+        margin: 10px auto;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .summary {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .cgpa-circle {
+        width: 85px;
+        height: 85px;
+    }
+
+    .cgpa-circle span {
+        font-size: 23px;
+    }
+
+    .course-row {
+        grid-template-columns: 1fr 55px 75px 30px;
+        gap: 5px;
+    }
+
+    input, select {
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+}
